@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     tetrapoder is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -26,7 +26,8 @@ from logging import INFO, ERROR
 from sys import stdout
 
 from ats_utilities.base.engine import Base
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 from ats_utilities.logger.ilogger import ILogger
 
 from tetrapoder.infrastructure.cli.icli import ICLI
@@ -34,10 +35,10 @@ from tetrapoder.setup.bundle import TetrapoderBundle
 from tetrapoder.setup.validator import TetrapoderBundleValidator
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>'
+__copyright__ = 'Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/tetrapoder/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -77,7 +78,7 @@ class Tetrapoder(Base):
             super().__init__(bundle.base)
             self._cli = bundle.cli
             self._is_initialized = self._cli.is_initialized()
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ tetrapoder: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:

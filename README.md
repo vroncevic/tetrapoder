@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -57,7 +56,6 @@ Used next development environment
 Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -83,30 +81,13 @@ cd tetrapoder-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/tetrapoder-*-py3-none-any.whl
 rm -f get-pip.py
 chmod 755 /usr/local/lib/python3.12/dist-packages/usr/local/bin/tetrapoder_run.py
 ln -s /usr/local/lib/python3.12/dist-packages/usr/local/bin/tetrapoder_run.py /usr/local/bin/tetrapoder_run.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/tetrapoder/releases)** download and extract release archive.
-
-To install **tetrapoder** locate and run setup.py with arguments
-
-```bash
-tar xvzf tetrapoder-x.y.z.tar.gz
-cd tetrapoder-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -435,21 +416,21 @@ flowchart LR
 | `tetrapoder/core/service/trajectory/ibuilder.py` | 18 | 0 | 100%|
 | `tetrapoder/core/service/transport/__init__.py` | 9 | 0 | 100%|
 | `tetrapoder/core/service/transport/itransport.py` | 17 | 0 | 100%|
-| `tetrapoder/engine.py` | 61 | 0 | 100%|
+| `tetrapoder/engine.py` | 62 | 0 | 100%|
 | `tetrapoder/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/engine.py` | 41 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/icli.py` | 15 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/bundle.py` | 20 | 0 | 100%|
-| `tetrapoder/infrastructure/cli/setup/dep_validator.py` | 37 | 0 | 100%|
+| `tetrapoder/infrastructure/cli/setup/dep_validator.py` | 38 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/dependencies.py` | 16 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/factory.py` | 29 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/keys.py` | 23 | 0 | 100%|
-| `tetrapoder/infrastructure/cli/setup/opt_validator.py` | 35 | 0 | 100%|
+| `tetrapoder/infrastructure/cli/setup/opt_validator.py` | 36 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/options.py` | 13 | 0 | 100%|
 | `tetrapoder/infrastructure/cli/setup/registry.py` | 29 | 0 | 100%|
-| `tetrapoder/infrastructure/cli/setup/validator.py` | 38 | 0 | 100%|
+| `tetrapoder/infrastructure/cli/setup/validator.py` | 39 | 0 | 100%|
 | `tetrapoder/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `tetrapoder/infrastructure/command/bundle.py` | 16 | 0 | 100%|
 | `tetrapoder/infrastructure/command/definition.py` | 24 | 0 | 100%|
@@ -463,15 +444,15 @@ flowchart LR
 | `tetrapoder/infrastructure/transport/serial.py` | 48 | 0 | 100%|
 | `tetrapoder/setup/__init__.py` | 9 | 0 | 100%|
 | `tetrapoder/setup/bundle.py` | 19 | 0 | 100%|
-| `tetrapoder/setup/dep_validator.py` | 37 | 0 | 100%|
+| `tetrapoder/setup/dep_validator.py` | 38 | 0 | 100%|
 | `tetrapoder/setup/dependencies.py` | 15 | 0 | 100%|
 | `tetrapoder/setup/factory.py` | 38 | 0 | 100%|
 | `tetrapoder/setup/keys.py` | 24 | 0 | 100%|
-| `tetrapoder/setup/opt_validator.py` | 35 | 0 | 100%|
+| `tetrapoder/setup/opt_validator.py` | 36 | 0 | 100%|
 | `tetrapoder/setup/options.py` | 13 | 0 | 100%|
 | `tetrapoder/setup/registry.py` | 28 | 0 | 100%|
-| `tetrapoder/setup/validator.py` | 38 | 0 | 100%|
-| **Total** | 1767 | 0 | 100% |
+| `tetrapoder/setup/validator.py` | 39 | 0 | 100%|
+| **Total** | 1774 | 0 | 100% |
 
 </details>
 
@@ -543,7 +524,7 @@ More documentation and info at
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Copyright (C) 2026 by [vroncevic.github.io/tetrapoder](https://vroncevic.github.io/tetrapoder)
+Copyright (C) 2026 - 2027 by [vroncevic.github.io/tetrapoder](https://vroncevic.github.io/tetrapoder)
 
 **tetrapoder** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

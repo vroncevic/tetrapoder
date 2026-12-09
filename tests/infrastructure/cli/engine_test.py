@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     tetrapoder is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,8 +24,10 @@ from __future__ import annotations
 from unittest import TestCase, main
 from unittest.mock import MagicMock
 
-from ats_utilities.exceptions import ATSRuntimeError, ATSValueError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.option.imanager import IOptionManager
+from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
 
 from tetrapoder.infrastructure.cli.engine import CLI
 from tetrapoder.infrastructure.cli.setup.bundle import CLIBundle
@@ -34,10 +36,10 @@ from tetrapoder.infrastructure.command.idefinition import ICommandDefinition
 from tetrapoder.infrastructure.command.iexecutor import ICommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>'
+__copyright__ = 'Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/tetrapoder/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -86,7 +88,7 @@ class TestCLI(TestCase):
         '''
         cli: CLI = CLI(bundle=self.bundle)
         self.assertTrue(cli.is_initialized())
-        self.mock_parser.register_commands.assert_called_once_with(
+        self.mock_parser.strategy.register_commands.assert_called_once_with(
             [self.mock_definition]
         )
 
@@ -106,7 +108,7 @@ class TestCLI(TestCase):
             :exceptions: None.
         '''
         cli: CLI = CLI(bundle=self.bundle)
-        self.mock_parser.parse_command.return_value = (
+        self.mock_parser.strategy.parse_command.return_value = (
             'robot', {'action': 'ping'}
         )
         expected: dict[str, object] = {'returncode': 0, 'stdout': 'OK', 'stderr': ''}
@@ -125,7 +127,7 @@ class TestCLI(TestCase):
             :exceptions: None.
         '''
         cli: CLI = CLI(bundle=self.bundle)
-        self.mock_parser.parse_command.return_value = ('unknown', {})
+        self.mock_parser.strategy.parse_command.return_value = ('unknown', {})
         result: dict[str, object] = cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('not found', str(result['stderr']))
@@ -137,12 +139,12 @@ class TestCLI(TestCase):
             :exceptions: None.
         '''
         cli: CLI = CLI(bundle=self.bundle)
-        self.mock_parser.parse_command.side_effect = ATSValueError('Missing option')
+        self.mock_parser.strategy.parse_command.side_effect = ATSValueError('Missing option')
         result: dict[str, object] = cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('Missing option', str(result['stderr']))
 
-        self.mock_parser.parse_command.side_effect = ATSRuntimeError('Parsing error')
+        self.mock_parser.strategy.parse_command.side_effect = ATSRuntimeError('Parsing error')
         result_runtime: dict[str, object] = cli.run()
         self.assertEqual(result_runtime['returncode'], 1)
         self.assertIn('Parsing error', str(result_runtime['stderr']))
